@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SpaceZoom Explorer</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0b0e1a; color: white; text-align: center; margin: 0; padding: 0; }
+    header { background: #1c1f36; padding: 20px; }
+    h1 { color: #4ec9b0; margin: 0; }
+    .image-container { margin: 20px auto; width: 90%; max-width: 900px; border: 2px solid #4ec9b0; }
+    img { width: 100%; height: auto; display: block; }
+    video { margin: 20px auto; display: block; width: 80%; border: 2px solid #4ec9b0; }
+    .label { position: absolute; background: rgba(78,201,176,0.8); padding: 2px 6px; border-radius: 5px; font-size: 12px; color: black; }
+    footer { background: #1c1f36; padding: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 SpaceZoom Explorer</h1>
+    <p>Zoom into NASA images, watch videos, and label discoveries!</p>
+  </header>
+
+  <div class="image-container">
+    <img id="marsImage" src="mars.jpg" alt="Mars Surface">
+  </div>
+
+  <div class="image-container">
+    <img id="andromedaImage" src="andromeda.jpg" alt="Andromeda Galaxy">
+  </div>
+
+  <h2>Mars Surface Timelapse</h2>
+  <video controls>
+    <source src="mars_video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <footer>
+    <p>Data: NASA Open Data | Built for Educational Demo</p>
+  </footer>
+
+  <script>
+    // Simple labeling feature
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('click', function(event) {
+        const label = document.createElement('div');
+        label.className = 'label';
+        label.style.left = (event.pageX - 20) + 'px';
+        label.style.top = (event.pageY - 20) + 'px';
+        label.textContent = 'Feature';
+        document.body.appendChild(label);
+      });
+    });
+  </script>
+</body>
+</html>
